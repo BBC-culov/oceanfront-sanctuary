@@ -24,6 +24,7 @@ export type Database = {
           price: number
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -55,6 +56,7 @@ export type Database = {
           start_date: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           apartment_id: string
           created_at?: string
@@ -104,6 +106,7 @@ export type Database = {
           updated_at: string
           videos: Json | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           bathrooms?: number
@@ -172,6 +175,7 @@ export type Database = {
           last_name: string
           nationality: string
         }
+        ComputedFields: never
         Insert: {
           booking_id: string
           created_at?: string
@@ -213,7 +217,7 @@ export type Database = {
           admin_note: string | null
           booking_id: string
           created_at: string
-          current_data: Json
+          current_data: NonNullable<Json>
           current_total: number
           customer_note: string | null
           id: string
@@ -221,17 +225,18 @@ export type Database = {
           price_diff: number
           rejection_reason: string | null
           requested_by: string
-          requested_changes: Json
+          requested_changes: NonNullable<Json>
           reviewed_at: string | null
           reviewed_by: string | null
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           booking_id: string
           created_at?: string
-          current_data?: Json
+          current_data?: NonNullable<Json>
           current_total?: number
           customer_note?: string | null
           id?: string
@@ -239,7 +244,7 @@ export type Database = {
           price_diff?: number
           rejection_reason?: string | null
           requested_by: string
-          requested_changes?: Json
+          requested_changes?: NonNullable<Json>
           reviewed_at?: string | null
           reviewed_by?: string | null
           status?: string
@@ -249,7 +254,7 @@ export type Database = {
           admin_note?: string | null
           booking_id?: string
           created_at?: string
-          current_data?: Json
+          current_data?: NonNullable<Json>
           current_total?: number
           customer_note?: string | null
           id?: string
@@ -257,7 +262,7 @@ export type Database = {
           price_diff?: number
           rejection_reason?: string | null
           requested_by?: string
-          requested_changes?: Json
+          requested_changes?: NonNullable<Json>
           reviewed_at?: string | null
           reviewed_by?: string | null
           status?: string
@@ -323,6 +328,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           airline?: string | null
           amount_paid?: number
@@ -440,6 +446,7 @@ export type Database = {
           rows_affected: number
           target_table: string
         }
+        ComputedFields: never
         Insert: {
           details?: Json | null
           executed_at?: string
@@ -469,6 +476,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -501,6 +509,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -529,6 +538,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -556,6 +566,7 @@ export type Database = {
           notes: string | null
           recorded_by: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           booking_id: string
@@ -588,6 +599,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           first_name?: string | null
@@ -620,6 +632,7 @@ export type Database = {
           read: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -664,8 +677,8 @@ export type Database = {
           display_order: number
           google_maps_url: string | null
           id: string
-          images: Json
-          included_services: Json
+          images: NonNullable<Json>
+          included_services: NonNullable<Json>
           latitude: number | null
           longitude: number | null
           price: number | null
@@ -678,6 +691,7 @@ export type Database = {
           updated_at: string
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           apple_maps_url?: string | null
@@ -689,8 +703,8 @@ export type Database = {
           display_order?: number
           google_maps_url?: string | null
           id?: string
-          images?: Json
-          included_services?: Json
+          images?: NonNullable<Json>
+          included_services?: NonNullable<Json>
           latitude?: number | null
           longitude?: number | null
           price?: number | null
@@ -714,8 +728,8 @@ export type Database = {
           display_order?: number
           google_maps_url?: string | null
           id?: string
-          images?: Json
-          included_services?: Json
+          images?: NonNullable<Json>
+          included_services?: NonNullable<Json>
           latitude?: number | null
           longitude?: number | null
           price?: number | null
@@ -735,19 +749,20 @@ export type Database = {
           id: string
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           id?: string
           key: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Update: {
           id?: string
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -759,6 +774,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -782,6 +798,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -805,7 +822,10 @@ export type Database = {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
       }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
@@ -874,7 +894,10 @@ export type Database = {
           read_ct: number
         }[]
       }
-      run_data_retention_cleanup: { Args: never; Returns: Json }
+      run_data_retention_cleanup: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
     }
     Enums: {
       app_role: "admin" | "user" | "amministratore" | "proprietario"
