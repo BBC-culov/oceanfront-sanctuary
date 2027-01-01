@@ -48,18 +48,21 @@ export function useAdminOwners(isAmministratore: boolean) {
   const fetchAll = useCallback(async () => {
     setLoading(true);
     try {
-      const [{ data: usersData, error: usersErr }, aptRes, bkRes] = await Promise.all([
+      const [{ data: usersData, error: usersErr }, aptRes, ownRes, bkRes] = await Promise.all([
         supabase.functions.invoke("manage-admin", { body: { action: "list" } }),
-        supabase.from("apartments").select("id, name, slug, owner_id, is_active").order("name"),
+        supabase.from("apartments").select("id, name, slug, is_active").order("name"),
+        supabase.rpc("list_apartment_owners"),
         supabase.from("bookings").select("id, apartment_id, total_price, amount_paid, status, check_in, check_out"),
       ]);
       if (usersErr) throw usersErr;
       if (aptRes.error) throw aptRes.error;
+      if (ownRes.error) throw ownRes.error;
+      const ownerByApt = new Map((ownRes.data || []).map((o) => [o.apartment_id, o.owner_id]));
       if (bkRes.error) throw bkRes.error;
 
       const onlyOwners = (usersData?.users || []).filter((u: OwnerUser) => u.roles.includes("proprietario"));
       setOwners(onlyOwners);
-      setApartments((aptRes.data || []) as Apartment[]);
+      setApartments((aptRes.data || []).map((a) => ({ ...a, owner_id: ownerByApt.get(a.id) ?? null })));
       setBookings((bkRes.data || []) as BookingRow[]);
     } catch (e: unknown) {
       toast.error("Errore", { description: errorMessage(e) });

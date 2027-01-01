@@ -103,6 +103,15 @@ Deno.serve(async (req) => {
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
+      const validEmail = typeof email === "string" && email.length <= 254 &&
+        /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email);
+      const validRole = ["user", "admin", "amministratore", "proprietario"].includes(role);
+      if (!validEmail || !validRole || typeof password !== "string" || password.length < 8) {
+        return new Response(JSON.stringify({ error: "Email, password o ruolo non validi" }), {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
 
       const { data: newUser, error: createError } = await adminClient.auth.admin.createUser({
         email,

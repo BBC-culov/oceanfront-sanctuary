@@ -877,6 +877,13 @@ export type Database = {
         Args: { _apartment_id: string; _user_id: string }
         Returns: boolean
       }
+      list_apartment_owners: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          apartment_id: string
+          owner_id: string
+        }[]
+      }
       move_to_dlq: {
         Args: {
           dlq_name: string

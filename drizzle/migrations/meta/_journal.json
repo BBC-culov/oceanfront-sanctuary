@@ -29,6 +29,13 @@
       "when": 1791148356936,
       "tag": "0003_drop_user_booking_insert_policy",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798821271442,
+      "tag": "0004_security_hardening_owners_roles_inquiries",
+      "breakpoints": true
     }
   ]
 }

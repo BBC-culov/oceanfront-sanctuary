@@ -2,6 +2,7 @@ import type { Tables } from "@/integrations/supabase/types";
 import { stringArray } from "@/lib/dataTypes";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { APARTMENT_COLUMNS } from "@/lib/apartmentColumns";
 
 export interface ApartmentPublic {
   id: string;
@@ -27,7 +28,7 @@ export interface ApartmentPublic {
   displayOrder: number;
 }
 
-function mapRow(row: Tables<"apartments">): ApartmentPublic {
+function mapRow(row: Omit<Tables<"apartments">, "owner_id">): ApartmentPublic {
   const dbImages: string[] = stringArray(row.images).filter(Boolean);
   const cover = dbImages[0] ?? "";
   const gallery = dbImages;
@@ -65,7 +66,7 @@ export function useApartments() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("apartments")
-        .select("*")
+        .select(APARTMENT_COLUMNS)
         .eq("is_active", true)
         .order("is_featured", { ascending: false })
         .order("display_order", { ascending: true })
@@ -86,7 +87,7 @@ export function useApartmentBySlug(slug: string | undefined) {
       if (!slug) return null;
       const { data, error } = await supabase
         .from("apartments")
-        .select("*")
+        .select(APARTMENT_COLUMNS)
         .eq("slug", slug)
         .eq("is_active", true)
         .maybeSingle();

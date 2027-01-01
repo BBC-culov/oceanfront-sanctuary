@@ -8,3 +8,4 @@
 - Admin manual-booking pricing rules (flat price, custom link amount) live in `src/lib/manualBookingPricing.ts`, mirrored verbatim in `supabase/functions/_shared/manual-booking-pricing.ts`; a test enforces both copies match so client preview and server charge never diverge.
 - The Tax ID / VAT rule (`isValidFiscalCode` in `src/lib/bookingValidation.ts`) is mirrored in `supabase/functions/_shared/fiscal-code.ts`; a parity test keeps them equal so the admin wizard never passes a code the server rejects.
 - The public showcase site is disabled via `PUBLIC_SITE_ENABLED` in `src/lib/siteMode.ts` (pages kept, not deleted); only paths in its allowlist stay reachable, so this project serves just the management dashboard.
+- An apartment's owner is read only through the `list_apartment_owners` database function and apartment reads name their columns via `APARTMENT_COLUMNS` (never `*`), so the owner column can be closed to direct reads without breaking any screen.

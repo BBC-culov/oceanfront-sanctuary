@@ -35,7 +35,7 @@ serve(async (req) => {
     const { data: isAdmin } = await adminClient.rpc("has_role", { _user_id: user.id, _role: "admin" });
     if (!isAdmin) return json(403, { error: "Accesso riservato agli admin" });
 
-    const { booking_id, amount, action, send_email_to_guest, payment_link, expire_session_id } = await req.json();
+    const { booking_id, amount, action, send_email_to_guest, payment_link } = await req.json();
     if (!booking_id) return json(400, { error: "ID prenotazione mancante" });
 
     const { data: booking } = await adminClient
@@ -82,8 +82,10 @@ serve(async (req) => {
     if (!stripeKey) return json(500, { error: "Stripe non configurato" });
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
 
-    if (expire_session_id) {
-      try { await stripe.checkout.sessions.expire(expire_session_id); } catch (_) { /* ignore */ }
+    // Close the previous payment page of THIS booking (never one named by the request)
+    const previousSessionId = (booking as any).modification_session_id as string | null;
+    if (previousSessionId) {
+      try { await stripe.checkout.sessions.expire(previousSessionId); } catch (_) { /* ignore */ }
     }
 
     const expiresAt = Math.floor(Date.now() / 1000) + 24 * 60 * 60;

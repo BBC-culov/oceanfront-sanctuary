@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { APARTMENT_COLUMNS } from "@/lib/apartmentColumns";
 import { BUCKETS, extractStoragePath, removeFiles } from "@/lib/mediaStorage";
 
 export interface ApartmentRow {
@@ -47,7 +48,7 @@ export function useAdminApartments() {
   const fetchApartments = useCallback(async () => {
     const { data } = await supabase
       .from("apartments")
-      .select("*")
+      .select(APARTMENT_COLUMNS)
       .order("is_featured", { ascending: false })
       .order("display_order", { ascending: true })
       .order("name", { ascending: true });

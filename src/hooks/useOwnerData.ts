@@ -40,10 +40,14 @@ export function useOwnerApartments() {
     queryKey: ["owner-apartments", userId],
     enabled: !!userId && isProprietario,
     queryFn: async () => {
+      const { data: owned, error: ownedError } = await supabase.rpc("list_apartment_owners");
+      if (ownedError) throw ownedError;
+      const ids = (owned ?? []).filter((o) => o.owner_id === userId).map((o) => o.apartment_id);
+      if (ids.length === 0) return [] as OwnerApartment[];
       const { data, error } = await supabase
         .from("apartments")
         .select("id, slug, name, category, price_per_night, guests, bedrooms, bathrooms, sqm, address, images, is_active")
-        .eq("owner_id", userId ?? "")
+        .in("id", ids)
         .order("name");
       if (error) throw error;
       return (data ?? []).map((a) => ({

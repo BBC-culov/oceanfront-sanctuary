@@ -35,7 +35,7 @@ serve(async (req) => {
     if (!isAdmin) throw new Error("Accesso non autorizzato");
 
     const body = await req.json();
-    const { booking_id, action, payment_link, expire_session_id } = body;
+    const { booking_id, action, payment_link } = body;
     if (!booking_id) throw new Error("ID prenotazione mancante");
 
     // Fetch booking
@@ -133,13 +133,13 @@ serve(async (req) => {
       apiVersion: "2025-08-27.basil",
     });
 
-    // Expire previous session if provided
-    if (expire_session_id) {
+    // Close the previous payment page of THIS booking (never one named by the request)
+    const previousSessionId = booking.balance_session_id as string | null;
+    if (previousSessionId) {
       try {
-        await stripe.checkout.sessions.expire(expire_session_id);
-        console.log("Expired previous session:", expire_session_id);
-      } catch (e) {
-        console.warn("Could not expire previous session:", e);
+        await stripe.checkout.sessions.expire(previousSessionId);
+      } catch (_) {
+        // Already paid or expired: nothing to close.
       }
     }
 
