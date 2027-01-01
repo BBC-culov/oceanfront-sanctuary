@@ -36,6 +36,13 @@
       "when": 1798821271442,
       "tag": "0004_security_hardening_owners_roles_inquiries",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798821631267,
+      "tag": "0005_hide_apartment_owner_from_visitors",
+      "breakpoints": true
     }
   ]
 }
